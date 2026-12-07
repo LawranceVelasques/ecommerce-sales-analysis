@@ -53,13 +53,42 @@ Each rule and how many rows it touched is written to [data_quality.md](reports/d
 
 ## Run it
 
-```bash
+Run each line on its own. Text after `#` is a comment, not part of the command.
+
+**1. Set up (once)**
+
+Windows (Command Prompt):
+```bat
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/generate_data.py   # data/raw/*.csv
-python scripts/clean.py           # data/clean/*.csv, data/store.db, reports/data_quality.md
-python scripts/analyze.py         # reports/REPORT.md, reports/dashboard.html, reports/figures/
-pytest                            # data checks
 ```
+
+macOS / Linux:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**2. Run the pipeline** (the prompt should start with `(.venv)`)
+
+```bash
+python scripts/generate_data.py   # writes data/raw/*.csv
+python scripts/clean.py           # writes data/clean/*.csv, data/store.db, reports/data_quality.md
+python scripts/analyze.py         # writes reports/REPORT.md, reports/dashboard.html, reports/figures/
+pytest                            # data checks: expect "9 passed"
+```
+
+**3. Open the dashboard**
+
+- Windows: `start reports\dashboard.html`
+- macOS: `open reports/dashboard.html`
+- Linux: `xdg-open reports/dashboard.html`
+
+Open a new terminal later? Activate the environment again first (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux).
+
+The data is seeded, so every run produces the same numbers. Re-running rewrites the charts and dashboard with the same content; there is nothing new to commit.
 
 ## Structure
 
